@@ -465,7 +465,7 @@ function fitPages(){
 const paperOn = ()=>{ document.body.classList.add("paper"); fitPages(); }, paperOff = ()=>document.body.classList.remove("paper");
 addEventListener("beforeprint", paperOn); addEventListener("afterprint", paperOff);
 matchMedia("print").addEventListener("change", m=>m.matches ? paperOn() : paperOff());
-if (location.pathname.endsWith(".html")) document.getElementById("home").href = "../web/index.html";
+if (location.pathname.endsWith(".html")) document.getElementById("home").href = "../../9_網站首頁/index.html";
 render(); updateProgress();
 if(location.hash === "#paper") paperOn();
 </script>

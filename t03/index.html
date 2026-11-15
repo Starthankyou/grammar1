@@ -130,7 +130,7 @@ document.querySelectorAll("[data-hide]").forEach(b => b.onclick = () => {
   document.querySelectorAll("td.show").forEach(td => td.classList.remove("show"));
 });
 document.addEventListener("click", e => { const td = e.target.closest("td.c1,td.c2,td.c3,td.c4"); if (td) td.classList.toggle("show"); });
-if (location.pathname.endsWith(".html")) document.getElementById("home").href = "../web/index.html";
+if (location.pathname.endsWith(".html")) document.getElementById("home").href = "../../9_網站首頁/index.html";
 </script>
 </body>
 </html>

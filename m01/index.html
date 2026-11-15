@@ -312,7 +312,7 @@ const CASE = {
 };
 const UNIT = CASE;
 /* ===== 以下是版型，做新單元不用改（新增一夜時，把 SERIES_LAST 改成最新的單元號碼） ===== */
-const SERIES_LAST = 10;
+const SERIES_LAST = 20;
 const L = ["A","B","C","D"];
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 // 生字小註解：資料裡寫 {{gold|金色的}}，畫面上 gold 上方會出現小字「金色的」；朗讀只念英文
@@ -339,9 +339,10 @@ function conceptHTML(c, ci, from = 0, to = c.qs.length, cont = false){
   return h + `</section>`;
 }
 function navHTML(pos){
+  if (UNIT.noNav) return ""; // 補給站／樣張：不接主線的上一課、下一課
   const n = parseInt(UNIT.code.replace(/\D/g, ""), 10), local = location.pathname.endsWith(".html");
   const href = k => { const id = "m" + String(k).padStart(2, "0"); return local ? id + ".html" : "../" + id + "/"; };
-  const home = local ? "../web/index.html" : "../";
+  const home = local ? "../../9_網站首頁/index.html" : "../";
   const prev = n > 1 ? `<a href="${href(n - 1)}">← 第 ${n - 1} 課</a>` : "";
   const next = n < SERIES_LAST ? `<a href="${href(n + 1)}">第 ${n + 1} 課 →</a>` : "";
   return `<nav class="series-nav ${pos}">${prev}<span class="gap"></span><a href="${home}">目錄</a><span class="gap"></span>${next}</nav>`;
@@ -358,11 +359,11 @@ function caseHTML(cu){
 function render(){
   const u = UNIT, p = u.page2From ?? 2;
   const head = `<header><div class="eyebrow">${esc(u.caseLabel)}</div><h1>${esc(u.lessonLabel)}｜${esc(u.title)}</h1><p class="title-zh">${esc(u.subtitle || "")}</p></header>`;
-  const front = `<section class="story"><div class="story-label">開場｜Opening Scene<button type="button" class="playall">🔊 全部播放</button></div>${storyHTML(u.opening)}<p class="tap-tip">按 🔊 聽英文。</p></section>`;
+  const front = `<section class="story"><div class="story-label">${u.openingLabel || "開場｜Opening Scene"}<button type="button" class="playall">🔊 全部播放</button></div>${storyHTML(u.opening)}<p class="tap-tip">按 🔊 聽英文。</p></section>`;
   const vocab = `<h2>Vocabulary｜10 個新單字</h2><div class="vocab">${u.vocab.map(v=>`<div class="word"><b>${v[0]}</b>${v[1]} ${v[2]}</div>`).join("")}</div>`;
   const chunks = u.chunks?.length ? `<h2>Chunks｜片語</h2><div class="chunks">${u.chunks.map(c=>`<div class="chunk"><b>${c[0]}</b> ${c[1]}<i>${esc(c[2])}</i></div>`).join("")}</div>` : "";
-  const answers = `<section id="answers" hidden><h2>答案</h2>${u.concepts.map((c,ci)=>`<b>調查 ${ci+1}</b><ol>${c.qs.map(q=>`<li>(${L[q.a]}) ${esc(q.o[q.a])}　— ${esc(q.ok)}</li>`).join("")}</ol>`).join("")}</section>`;
-  const anskey = `<div class="anskey"><b>答案</b>　${u.concepts.map((c,ci)=>`調查 ${ci+1}：${c.qs.map((q,qi)=>`${qi+1}.${L[q.a]}`).join(" ")}`).join("　｜　")}</div>`;
+  const answers = `<section id="answers" hidden><h2>答案</h2>${u.concepts.map((c,ci)=>`<b>${u.conceptWord || "調查"} ${ci+1}</b><ol>${c.qs.map(q=>`<li>(${L[q.a]}) ${esc(q.o[q.a])}　— ${esc(q.ok)}</li>`).join("")}</ol>`).join("")}</section>`;
+  const anskey = `<div class="anskey"><b>答案</b>　${u.concepts.map((c,ci)=>`${u.conceptWord || "調查"} ${ci+1}：${c.qs.map((q,qi)=>`${qi+1}.${L[q.a]}`).join(" ")}`).join("　｜　")}</div>`;
   // page2From：數字＝從第幾個觀念起放背面；[觀念, 題號]＝那個觀念從第幾題起放背面；[觀念, "qs"]＝說明和證據在正面、題目全部放背面
   const [pc, pq] = Array.isArray(p) ? p : [p, 0];
   let c1 = u.concepts.slice(0, pc).map((c,i)=>conceptHTML(c,i)).join(""), c2 = "";
@@ -372,7 +373,7 @@ function render(){
   c2 += u.concepts.slice(pc + 1).map((c,i)=>conceptHTML(c, pc + 1 + i)).join("");
   document.getElementById("lesson").innerHTML =
     `${navHTML("top")}<div class="page">${head}${front}${c1}</div>` +
-    `<div class="page">${c2}${caseHTML(u.caseUpdate)}${vocab}${chunks}${answers}${anskey}</div>${navHTML("bottom")}`;
+    `<div class="page">${c2}${u.caseUpdate ? caseHTML(u.caseUpdate) : ""}${vocab}${chunks}${answers}${anskey}</div>${navHTML("bottom")}`;
 }
 const total = UNIT.concepts.reduce((n,c)=>n+c.qs.length,0);
 let done = new Set(), tries = {};
