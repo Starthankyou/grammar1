@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>單元 8｜形容詞與副詞：比較級、-ing / -ed、too / either / enough</title>
+<meta name="description" content="先看句子、自己找規律，再對答案">
+<style>
+:root{--ink:#243547;--sub:#5f7282;--line:#dce6ec;--accent:#2b617f;--soft:#eef5f9;--moon:#f4f1fa;--moonline:#8a7bb5;--ok:#e7f6eb;--okline:#6fae8a;--warn:#fff4e9;--warnline:#e2a66f}
+*{box-sizing:border-box}
+body{margin:0;background:#e9eef2;color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto 60px;background:#fff;padding:28px 32px 40px;box-shadow:0 3px 15px #0001}
+.toolbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;max-width:860px;margin:0 auto;padding:10px 16px;background:#e9eef2ee}
+.toolbar .btns{display:flex;flex-wrap:wrap;gap:8px}
+.toolbar button{font:inherit;font-size:14px;background:#fff;color:var(--accent);border:1px solid #b9cfdc;border-radius:7px;padding:7px 13px;cursor:pointer}
+.toolbar #printBtn{background:var(--accent);color:#fff;border-color:var(--accent)}
+.status{color:var(--accent);font-weight:700;font-size:14px}
+.eyebrow{color:var(--moonline);font-weight:700;letter-spacing:.08em;font-size:13px}
+h1{font-size:25px;margin:2px 0 4px;border-bottom:2px solid var(--accent);padding-bottom:8px}
+.title-zh{color:var(--sub);margin:0}
+h2{font-size:19px;color:var(--accent);margin:26px 0 6px}
+.story{background:var(--moon);border-radius:12px;padding:8px 14px;margin:10px 0}
+.story-label{overflow:hidden;font-size:13px;color:var(--moonline);font-weight:700;margin:4px 0 2px}
+.line{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px dashed #d9d2ea;padding:7px 4px;cursor:pointer;color:inherit;font:inherit}
+.row{display:flex;align-items:flex-start;gap:2px}
+.row .line{flex:1;min-width:0}
+.row:last-of-type .line{border-bottom:0}
+.say{flex:none;border:0;background:none;cursor:pointer;font-size:15px;line-height:1;padding:9px 3px;opacity:.55;border-radius:6px}
+.say:hover,.say.playing{opacity:1;background:#e6dff5}
+.playall{float:right;font:inherit;font-size:12.5px;border:1px solid #cfc4ea;background:#fff;color:#5d4a8f;border-radius:12px;padding:1px 9px;cursor:pointer}
+.row.playing .line{background:#efe9fb}
+.line:hover{background:#ece7f6}
+.line:focus-visible{outline:3px solid #b5a8dc}
+.line .en{display:block;font:17px/1.55 Georgia,"Times New Roman",serif}
+.line.frame .en{font-style:italic;color:#4b3f75}
+.line{display:grid;grid-template-columns:55% 1fr;gap:14px;align-items:baseline}
+.line .zh{display:block;font-size:14px;color:var(--sub)}
+@media (max-width:640px){.line{display:block}}
+.tap-tip{font-size:13px;color:var(--sub);margin:4px 0}
+.think{background:#fff6e3;border-radius:10px;padding:8px 14px;margin:10px 0}
+.rule{margin:2px 0 6px}
+.examples{display:grid;gap:6px;margin:6px 0 8px}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--soft);border-radius:8px;padding:7px 12px}
+.ex .en{font:16px/1.45 Georgia,serif;font-weight:700;color:#234f6b}
+.ex .zh{font-size:14px;color:var(--sub)}
+.q{border-bottom:1px solid var(--line);padding:9px 0}
+.stem{display:flex;gap:8px;margin-bottom:7px}
+.qnum{color:var(--accent);font-weight:700;min-width:22px}
+.stem-text{white-space:pre-line;font:16px/1.5 Georgia,serif}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding-left:30px}
+.opt{display:flex;gap:.5em;align-items:baseline;text-align:left;font:15px/1.35 Arial,sans-serif;background:#fff;color:var(--ink);border:1px solid #c5d7e2;border-radius:7px;padding:7px 10px;cursor:pointer}
+.opt .letter{font-weight:700;color:var(--accent);flex:none}
+.opt:hover:not(:disabled){background:#edf7ff}
+.opt:focus-visible{outline:3px solid #91c3dd}
+.opt.wrong{background:var(--warn);border-color:var(--warnline)}
+.opt.correct{background:var(--ok);border-color:var(--okline)}
+.opt:disabled{cursor:default}
+.feedback{padding-left:30px;font-size:14px;color:#456a5f;margin-top:5px}
+.feedback:empty{display:none}
+.vocab{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.word{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:13px;line-height:1.4}
+.word b{font:16px Georgia,serif;margin-right:4px}
+.word .tag{display:inline-block;font-size:11px;border-radius:9px;padding:0 6px;background:#e4eef5;color:#38617a}
+.word .tag.review{background:#efe9f8;color:#5d4a8f}
+.chunks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chunk{background:var(--soft);border-radius:8px;padding:7px 10px;font-size:14px;line-height:1.45}
+.chunk b{font-family:Georgia,serif;font-size:15px}
+.chunk i{display:block;font-family:Georgia,serif;font-style:normal;color:#234f6b}
+#answers{margin-top:22px;border-top:2px solid var(--line);padding-top:8px}
+#answers ol{padding-left:22px;margin:4px 0 10px}
+.anskey{display:none}
+.observe{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;background:#f6f9fc;border:1.5px dashed #9bb6c8;border-radius:10px;padding:8px 12px;margin:6px 0}
+.observe .lbl{grid-column:1/-1;font-size:13px;font-weight:700;color:#38617a}
+.observe .s{font:15px/1.45 Georgia,serif}
+.observe .s b{background:#fff2a8;padding:0 2px;border-radius:3px}
+.observe .s i{display:block;font:12px/1.3 inherit;font-style:normal;color:#777}
+.discover{border-left:4px solid #e6a23c;background:#fffaf0;padding:6px 10px;margin:6px 0;line-height:1.9}
+.discover .lbl{font-weight:700;color:#a8701a;margin-right:6px}
+.discover u{display:inline-block;min-width:4.5em;border-bottom:1.5px solid #555;text-decoration:none}
+.rule b.tag{color:#fff;background:#38617a;border-radius:4px;padding:0 6px;margin-right:6px;font-size:12px}
+.dans{margin-top:4px;font-size:14px;color:#2f6e4f}
+.dans summary{cursor:pointer;color:#a8701a;font-weight:700}
+body.paper .observe .more,body.paper .dans{display:none}
+.plabel{font-size:13px;font-weight:700;color:#38617a;margin:6px 0 0}
+body.paper .observe{padding:4px 9px;gap:1px 12px;margin:3px 0}
+body.paper .observe .s{font-size:10.2pt;line-height:1.35}
+body.paper .observe .s i{font-size:7.8pt}
+body.paper .observe .lbl{font-size:8.6pt}
+body.paper .discover{padding:3px 9px;margin:3px 0;font-size:9.6pt;line-height:1.85}
+body.paper .plabel{font-size:8.6pt;margin:3px 0 0}
+.traps{border:1.5px solid #e0b4a8;background:#fff8f5;border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+.traps ul{margin:4px 0 0;padding-left:20px}
+.traps li{margin:3px 0;line-height:1.5}
+.traps s{color:#b0503c}
+.traps .ok{color:#2f6e4f;font-weight:700}
+.ansnote{font-size:12px;color:#8a6d3b;margin-top:6px}
+body.paper .traps{padding:4px 10px;margin:6px 0 4px}
+body.paper .traps li{margin:1px 0;font-size:9.6pt;line-height:1.4}
+body.paper .ansnote{font-size:8pt}
+ruby{ruby-position:over;ruby-align:center}
+rt{font-size:10px;line-height:1;transform:translateY(.45em);color:#8a6d3b;font-family:"Noto Sans TC","PingFang TC",sans-serif;font-weight:400;letter-spacing:0}
+.evidence{border:1.5px solid #9bb6c8;border-radius:10px;padding:8px 12px;margin:8px 0 6px;background:#fbfdfe}
+.evidence .ptype{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#7a5c2e;border-radius:4px;padding:0 7px;margin-right:6px}
+.evidence .ptitle{font:700 16px Georgia,serif}
+.evidence .ptext{font:15px/1.5 Georgia,serif;white-space:pre-line;margin-top:4px}
+.evidence table{border-collapse:collapse;margin-top:6px;font:14px Georgia,serif;width:100%}
+.evidence td,.evidence th{border:1px solid #c8d6df;padding:3px 7px;text-align:left;vertical-align:top}
+.evidence th{background:var(--soft);font-family:inherit;font-size:13px}
+.ev2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:640px){.ev2{grid-template-columns:1fr}}
+.caseupdate{border:2px solid #7a5c2e;border-radius:12px;padding:8px 14px;margin:14px 0 8px;background:#fffaf2}
+.caseupdate h2{color:#7a5c2e;margin:2px 0 6px}
+.cu-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+.cu-grid b{font-size:14px}
+.cu-grid ul{margin:2px 0 4px;padding-left:18px;font-size:14px}
+.cu-grid li{margin:1px 0}
+.caseupdate .next{margin:6px 0 0;font-size:14px;color:#7a5c2e;font-weight:700}
+.nospeech .say,.nospeech .playall,.nospeech #slowBtn{display:none}
+.series-nav{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin:0 0 14px}
+.series-nav.bottom{margin:28px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.series-nav a{color:var(--accent);text-decoration:none;border:1px solid #b9cfdc;border-radius:7px;padding:5px 11px}
+.series-nav a:hover{background:#edf7ff}
+.series-nav .gap{flex:1}
+@media (max-width:640px){
+  .cu-grid{grid-template-columns:1fr}
+  main{padding:18px 16px 30px}
+  .ex{grid-template-columns:1fr;gap:2px}
+  .opts{padding-left:0;grid-template-columns:1fr 1fr}
+  .feedback{padding-left:0}
+  .vocab{grid-template-columns:repeat(2,1fr)}
+  .chunks{grid-template-columns:1fr}
+  h1{font-size:21px}
+  .toolbar{padding:6px 10px;gap:4px}
+  .toolbar button{font-size:12.5px;padding:5px 8px}
+  #printBtn{display:none}
+}
+
+/* ===== 紙本：一張雙面 A4（列印時自動套用 body.paper） ===== */
+@page{size:A4;margin:10mm 11mm}
+body.paper{background:#fff;font-size:10pt;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body.paper .say,body.paper .playall,body.paper .toolbar,body.paper .series-nav,body.paper .feedback,body.paper .tap-tip,body.paper #answers{display:none!important}
+body.paper main{width:188mm;max-width:none;margin:0;padding:0;box-shadow:none}
+body.paper .page{height:277mm;overflow:hidden;break-after:page;display:flex;flex-direction:column}
+body.paper .page:last-child{break-after:auto}
+body.paper .eyebrow{font-size:8.5pt}
+body.paper h1{font-size:16.5pt;margin:0 0 2px;padding-bottom:3px}
+body.paper .title-zh{font-size:9.5pt}
+body.paper h2{font-size:12pt;margin:7px 0 2px}
+body.paper .story{padding:3px 9px;margin:5px 0;border-radius:7px}
+body.paper .story-label{font-size:8.5pt;margin:2px 0 0}
+body.paper .line{display:grid;grid-template-columns:55% 1fr;gap:9px;padding:1.6px 0;border-bottom:1px dashed #e2dcef}
+body.paper .line .en{font-size:10.6pt;line-height:1.32}
+body.paper .line .zh{display:block!important;font-size:8.8pt;line-height:1.35;padding-top:1px}
+body.paper .think{padding:3px 9px;margin:4px 0;font-size:9.5pt}
+body.paper .rule{font-size:9.5pt;margin:0 0 3px}
+body.paper .examples{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:3px 0 2px}
+body.paper .ex{display:block;padding:3px 8px;border-radius:5px}
+body.paper .ex .en{display:block;font-size:10pt;line-height:1.3}
+body.paper .ex .zh{display:block;font-size:8.5pt;line-height:1.3}
+body.paper .q{padding:2.6px 0;break-inside:avoid}
+body.paper .stem{margin:0}
+body.paper .qnum{min-width:16px;font-size:10pt}
+body.paper .stem-text{font-size:10.4pt;line-height:1.32}
+body.paper .opts{gap:5px;padding-left:22px;margin-top:2px}
+body.paper .opt{font-size:9.6pt;padding:1.5px 6px;border-radius:4px;line-height:1.3}
+body.paper .opt.wrong,body.paper .opt.correct{background:#fff;border-color:#c5d7e2}
+/* 觀念一、二：題目和選項同一行 */
+body.paper .short .q{display:grid;grid-template-columns:1fr 92mm;gap:6px;align-items:center;padding:5.5px 0}
+body.paper .short .stem-text{font-size:10.8pt}
+body.paper .short .opts{grid-template-columns:repeat(3,1fr);padding-left:0;margin:0}
+/* 觀念三：選項四欄 */
+body.paper .long .opts{grid-template-columns:repeat(4,1fr)}
+body.paper .long.n3 .opts{grid-template-columns:repeat(3,1fr)}
+.long.n3 .opts{grid-template-columns:repeat(3,1fr)}
+body.paper .vocab{gap:4px}
+body.paper .word{padding:2px 6px;font-size:8.8pt;border-radius:5px}
+body.paper .word b{font-size:10.3pt}
+body.paper .word .tag{font-size:7.5pt;padding:0 4px}
+body.paper .chunks{gap:5px}
+body.paper .chunk{padding:3px 7px;font-size:8.8pt;border-radius:5px;line-height:1.35}
+body.paper .chunk b,body.paper .chunk i{font-size:9.8pt}
+body.paper .page.tight .short .q{padding:2.4px 0}
+body.paper .page.tight .q{padding:1.8px 0}
+body.paper .page.tight .line{padding:0.6px 0}
+body.paper .page.tight h2{margin:5px 0 1px}
+body.paper .page.tight .examples{margin:2px 0 1px}
+body.paper .page.tight2 .vocab{gap:3px}
+body.paper .page.tight2 .word{padding:1px 5px}
+body.paper .page.tight2 .chunks{gap:3px}
+body.paper .page.tight2 .chunk{padding:1.5px 6px}
+body.paper .page.tight2 .think{padding:2px 8px;margin:3px 0}
+body.paper .page.tight2 .story{padding:2px 8px;margin:3px 0}
+body.paper .page.tight2 h2{margin:3px 0 1px}
+body.paper .page.tight2 .examples{gap:3px}
+body.paper .page.tight2 .ex{padding:2px 7px}
+body.paper .page.tight2 .rule{margin:0 0 2px}
+body.paper .evidence{padding:3px 8px;margin:4px 0 3px;border-radius:6px}
+body.paper .evidence .ptitle{font-size:10.5pt}
+body.paper .evidence .ptype{font-size:8pt}
+body.paper .evidence .ptext{font-size:10pt;line-height:1.3;margin-top:1px}
+body.paper .evidence table{font-size:9.6pt;margin-top:2px}
+body.paper .evidence td,body.paper .evidence th{padding:1px 5px}
+body.paper .evidence th{font-size:8.6pt}
+body.paper .caseupdate{padding:4px 9px;margin:6px 0 4px;border-radius:7px}
+body.paper .caseupdate h2{margin:0 0 2px}
+body.paper .cu-grid{gap:2px 12px}
+body.paper .cu-grid b{font-size:9.6pt}
+body.paper .cu-grid ul{font-size:9.4pt;margin:0 0 2px;padding-left:15px}
+body.paper .caseupdate .next{font-size:9.6pt;margin-top:2px}
+body.paper rt{font-size:6.5pt;transform:translateY(.5em)}
+body.paper .anskey{display:block;margin-top:auto;border-top:1px solid #c8d6df;padding-top:3px;font-size:8.6pt;color:var(--sub)}
+body.paper .anskey b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <span class="status" id="progress">完成 0 / 15 題</span>
+  <div class="btns">
+    <button type="button" id="slowBtn">🐢 慢速朗讀</button>
+    <button type="button" id="zhBtn">全部顯示中文</button>
+    <button type="button" id="resetBtn">重新練習</button>
+    <button type="button" id="ansBtn">查看答案</button>
+    <button type="button" id="printBtn">列印</button>
+  </div>
+</div>
+<main id="lesson"></main>
+
+<script>
+/* ===== 單元資料：做新單元時只改這一段 ===== */
+const CASE = {
+  "code": "G8",
+  "title": "形容詞與副詞：比較級、-ing / -ed、too / either / enough",
+  "caseLabel": "English Lab · 會考文法總複習",
+  "lessonLabel": "單元 8",
+  "subtitle": "先看句子、自己找規律，再對答案",
+  "conceptWord": "重點",
+  "navPrefix": "g",
+  "navLast": 10,
+  "navWord": "單元 #",
+  "page2From": [1, "qs"],
+  "names": [],
+  "opening": [],
+  "concepts": [
+    {
+      "title": "重點 1｜比較級和最高級",
+      "observe": [
+        ["My cat is **fat**. Your cat is **fatter**. Her cat is **the fattest**.", "我的貓很胖，你的更胖，她的最胖。"],
+        ["Tom is **taller than** Ken.", "Tom 比 Ken 高。"],
+        ["This test is **easier than** the last one.", "這次考試比上次簡單。"],
+        ["Math is **more difficult than** English.", "數學比英文難。"],
+        ["This is **the most interesting** story I have ever read.", "這是我讀過最有趣的故事。"],
+        ["My cooking is **bad**. My dad's cooking is **worse**.", "我煮得很難吃，我爸煮得更難吃。"],
+        ["Mom cooks **better than** Dad.", "媽媽煮得比爸爸好。"],
+        ["My dog has **more** toys **than** I do.", "我的狗玩具比我還多。"]
+      ],
+      "observeMore": [
+        ["Taipei 101 is **the tallest** building in Taipei.", "台北 101 是台北最高的大樓。"],
+        ["An elephant is **bigger than** a horse.", "大象比馬大。"],
+        ["Today is **hotter than** yesterday.", "今天比昨天熱。"],
+        ["She is **the best** singer in our class.", "她是我們班最會唱歌的。"],
+        ["This is **the worst** movie of the year.", "這是今年最爛的電影。"],
+        ["I have **less** money **than** my little brother.", "我的錢比我弟還少。"]
+      ],
+      "discover": "比較兩個用 ___＋than；三個以上「最…」用 the＋___。短的字加 er / est，長的字（difficult）前面加 ___ / most。fat 要 ___ 字尾，easy 要把 y 變成 ___。good 的比較級是 ___，bad 是 ___。",
+      "discoverAns": "比較級；最高級；more；重複 t；i；better；worse",
+      "rule": "兩者比較：比較級＋than；三者以上：the＋最高級（of / in…）。單音節加 -er / -est；多音節前加 more / most。不規則：good / well → better → best；bad → worse → worst；many / much → more → most；little → less → least。",
+      "evidence": {
+        "type": "規則表",
+        "title": "比較級、最高級",
+        "cols": 2,
+        "rows": [
+          ["原級", "比較級", "最高級"],
+          ["tall", "taller", "tallest"],
+          ["big", "bigger", "biggest"],
+          ["easy", "easier", "easiest"],
+          ["difficult", "more difficult", "most difficult"],
+          ["good / well", "better", "best"],
+          ["bad", "worse", "worst"]
+        ]
+      },
+      "qs": [
+        { "s": "Taipei 101 is ___ than this building.", "o": ["tall", "taller", "tallest", "more tall"], "a": 1, "h1": "後面有 than，比較兩個東西。", "h2": "tall 是短的字，比較級怎麼變？", "ok": "taller：短字加 er。" },
+        { "s": "This is the ___ movie I have ever seen.", "o": ["bad", "worse", "worst", "more bad"], "a": 2, "h1": "前面有 the，跟看過的所有電影比。", "h2": "bad 的最高級是不規則變化。", "ok": "worst：bad → worse → worst。" },
+        { "s": "Science is ___ than history for me.", "o": ["more interesting", "interestinger", "most interesting", "interesting"], "a": 0, "h1": "有 than，是比較級；interesting 是長的字。", "h2": "長的字比較級前面加什麼？", "ok": "more interesting：長字前加 more。" },
+        { "s": "Who sings ___, Amy or Jill?", "o": ["good", "best", "well", "better"], "a": 3, "h1": "比較 Amy 和 Jill 兩個人；修飾動詞 sings。", "h2": "well 的比較級是什麼？", "ok": "better：兩個人比用比較級。" }
+      ]
+    },
+    {
+      "title": "重點 2｜形容詞或副詞？-ing 還是 -ed？",
+      "observe": [
+        ["Ted is a **careful** driver. He drives **carefully**.", "Ted 是個小心的駕駛，他開車很小心。"],
+        ["Dad looks at me **angrily**.", "爸爸很生氣地看著我。"],
+        ["Joy came here **late**, and she ran **fast**.", "Joy 來晚了，她跑很快。"],
+        ["The movie was **boring**. I was **bored**.", "電影很無聊，我覺得很無聊。"],
+        ["The game was **exciting**. We were **excited**.", "比賽很刺激，我們很興奮。"],
+        ["I am **interested** in comics.", "我對漫畫有興趣。"],
+        ["Look at the **sleeping** baby.", "看那個正在睡覺的寶寶。"],
+        ["My **broken** leg hurts.", "我斷掉的腿很痛。"]
+      ],
+      "observeMore": [
+        ["Mom sang **happily**.", "媽媽開心地唱歌。"],
+        ["She is a **happy** girl.", "她是個快樂的女孩。"],
+        ["He works **hard**.", "他工作很認真。"],
+        ["The news was **surprising**. Dave felt **surprised**.", "這消息很驚人，Dave 很驚訝。"],
+        ["We have seen the **boring** movie.", "我們看過那部無聊的電影。"],
+        ["Ed bought a **used** car.", "Ed 買了一台二手車。"]
+      ],
+      "discover": "形容詞修飾 ___，副詞（多半是 -ly）修飾 ___。東西讓人有某種感覺用 ___（-ing／-ed）；人覺得怎樣用 ___。",
+      "discoverAns": "名詞；動詞；-ing；-ed",
+      "rule": "形容詞修飾名詞（a careful driver）；副詞修飾動詞（drive carefully）；fast、hard、late 本身就是副詞。-ing 形容事物「令人…的」（boring）；-ed 形容人「感到…的」（bored）。分詞放名詞前：sleeping baby（正在）、broken leg（被）。",
+      "qs": [
+        { "s": "The kids are playing ___ in the park.", "o": ["happy", "happily", "happiness", "happier than"], "a": 1, "h1": "空格修飾的是動詞 playing。", "h2": "修飾動詞用形容詞還是副詞？", "ok": "happily：副詞修飾動詞。" },
+        { "s": "The story is very ___. Everyone likes it.", "o": ["interested", "interest", "interesting", "interests"], "a": 2, "h1": "主詞是 the story（東西）。", "h2": "東西讓人覺得有趣，用 -ing 還是 -ed？", "ok": "interesting：事物令人感到有趣。" },
+        { "s": "I was ___ at the news.", "o": ["surprised", "surprising", "surprise", "surprises"], "a": 0, "h1": "主詞是 I（人）。", "h2": "人感到驚訝，用 -ing 還是 -ed？", "ok": "surprised：人感到驚訝。" },
+        { "s": "Have you found your ___ car?", "o": ["lose", "losing", "loses", "lost"], "a": 3, "h1": "車子是「被弄丟的」。", "h2": "放在名詞前、表示「被…」的分詞。", "ok": "lost：被弄丟的車。" }
+      ]
+    },
+    {
+      "title": "重點 3｜too、either、too…to、enough",
+      "observe": [
+        ["I like pizza. My dog likes pizza, **too**.", "我喜歡披薩，我的狗也是。"],
+        ["I don't like math. My cat doesn't, **either**.", "我不喜歡數學，我的貓也不喜歡。"],
+        ["Amy is **too young to** go to school.", "Amy 年紀太小，還不能上學。"],
+        ["The tea is **too hot to** drink.", "茶太燙了，不能喝。"],
+        ["The house is **big enough** for us to live in.", "這房子夠大，我們可以住。"],
+        ["Joe plays baseball **well enough to** join the team.", "Joe 棒球打得夠好，可以加入球隊。"],
+        ["I'm **too tired to** do my homework. Every night.", "我太累了，沒辦法寫作業。每天晚上都是。"],
+        ["He is **old enough to** drive.", "他年紀夠大，可以開車了。"]
+      ],
+      "observeMore": [
+        ["I had fun yesterday, and you did, **too**.", "我昨天玩得很開心，你也是。"],
+        ["Sam has never smoked, and I haven't, **either**.", "Sam 從沒抽過菸，我也沒有。"],
+        ["The cake is **too sweet** for me **to** eat.", "這蛋糕太甜，我吃不下。"],
+        ["He runs **too slowly to** catch the bus.", "他跑太慢，趕不上公車。"],
+        ["Are you **tall enough to** reach the top?", "你夠高可以搆到最上面嗎？"],
+        ["She isn't **strong enough to** carry the box.", "她力氣不夠大，搬不動那個箱子。"]
+      ],
+      "discover": "「也」：肯定句用 ___，否定句用 ___。too＋形容詞＋to V 的意思是 ___。enough 放在形容詞的 ___（前面／後面）。",
+      "discoverAns": "too；either；太…而不能…；後面",
+      "rule": "肯定句的「也」用 too，否定句用 either。too＋形容詞／副詞＋to V＝太…而不能…；形容詞／副詞＋enough＋to V＝夠…可以…（enough 放在後面）。",
+      "qs": [
+        { "s": "Ben can't swim. I can't swim, ___.", "o": ["too", "either", "also", "so"], "a": 1, "h1": "這兩句都是否定句。", "h2": "否定句的「也」用哪個字？", "ok": "either：否定句的「也」。" },
+        { "s": "The box is ___ heavy for me to carry. I need help.", "o": ["too", "enough", "much", "many"], "a": 0, "h1": "需要幫忙，表示搬不動。", "h2": "「太…而不能…」用哪個字？", "ok": "too：too heavy to carry＝太重搬不動。" },
+        { "s": "My little brother is not ___ to ride a bike.", "o": ["oldest", "enough old", "old enough", "older enough"], "a": 2, "h1": "「年紀還不夠大」。", "h2": "enough 放在形容詞前面還是後面？", "ok": "old enough：enough 放形容詞後面。" },
+        { "s": "I'm ___ tired to walk. Let's take a taxi.", "o": ["very", "enough", "so", "too"], "a": 3, "h1": "累到走不動，所以搭計程車。", "h2": "後面有 to walk，「太…而不能…」。", "ok": "too：too tired to walk。" }
+      ]
+    }
+  ],
+  "traps": [
+    ["more taller", "taller", "比較級不要加兩次"],
+    ["I'm boring.（想說「我覺得無聊」）", "I'm bored.", "人覺得怎樣用 -ed"],
+    ["He runs quick.", "He runs quickly.", "修飾動詞用副詞"],
+    ["I don't like it, too.", "I don't like it, either.", "否定句的「也」用 either"]
+  ],
+  "vocab": [],
+  "chunks": [],
+  "ansNote": "※ 題目為自編，答案未經解答本核對，使用前請老師過目。"
+};
+const UNIT = CASE;
+/* ===== 以下是版型，做新單元不用改（新增一夜時，把 SERIES_LAST 改成最新的單元號碼） ===== */
+const SERIES_LAST = 20;
+const L = ["A","B","C","D"];
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+// 生字小註解：資料裡寫 {{gold|金色的}}，畫面上 gold 上方會出現小字「金色的」；朗讀只念英文
+const gl = s => esc(s).replace(/\{\{([^|{}]+)\|([^{}]+)\}\}/g, (_, w, z) => `<ruby>${w}<rt>${z}</rt></ruby>`);
+const plain = s => s.replace(/\{\{([^|{}]+)\|[^{}]+\}\}/g, "$1");
+const storyHTML = lines => lines.map(l=>`<div class="row"><button type="button" class="say" aria-label="朗讀這一句" title="朗讀">🔊</button><button type="button" class="line${l.f?" frame":""}" aria-expanded="false"><span class="en" data-say="${esc(plain(l.en))}">${esc(plain(l.en))}</span><span class="zh">${esc(l.zh)}</span></button></div>`).join("");
+function qHTML(q, ci, qi){
+  return `<div class="q" data-c="${ci}" data-q="${qi}"><div class="stem"><span class="qnum">${qi+1}.</span><span class="stem-text">${gl(q.s)}</span></div><div class="opts">${q.o.map((o,oi)=>`<button type="button" class="opt" data-o="${oi}"><span class="letter">(${L[oi]})</span><span>${esc(o)}</span></button>`).join("")}</div><div class="feedback" aria-live="polite"></div></div>`;
+}
+function evidenceHTML(p){
+  if(!p) return "";
+  const tbl = rs => `<table>${rs.map((r,i)=>`<tr>${r.map(c=>i===0?`<th>${gl(c)}</th>`:`<td>${gl(c)}</td>`).join("")}</tr>`).join("")}</table>`;
+  let rows = "";
+  if (p.rows && p.cols === 2) { const body = p.rows.slice(1), half = Math.ceil(body.length / 2); rows = `<div class="ev2">${tbl([p.rows[0], ...body.slice(0, half)])}${tbl([p.rows[0], ...body.slice(half)])}</div>`; }
+  else if (p.rows) rows = tbl(p.rows);
+  return `<section class="evidence"><span class="ptype">${esc(p.type || "證據")}</span><span class="ptitle">${gl(p.title || "")}</span>${p.text ? `<div class="ptext">${gl(p.text)}</div>` : ""}${rows}</section>`;
+}
+function conceptHTML(c, ci, from = 0, to = c.qs.length, cont = false){
+  const kind = c.layout || ((c.qs[0].o.length > 3 || c.qs.some(q => q.o.some(o => plain(o).length > 14))) ? "long" : "short");
+  const nopt = c.qs[0].o.length;
+  if (from > 0 || cont) { let h = `<section class="concept ${kind} n${nopt}"><h2>${c.title.split("｜")[0]}（續）</h2>`; c.qs.slice(from, to).forEach((q,k)=>{ const qi = from + k; h += qHTML(q, ci, qi); }); return h + `</section>`; }
+  // 歸納式（G 系列）：observe 句子 → discover 填空 → 規則 → 練習
+  if (c.observe) {
+    const bold = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+    let g = `<section class="concept ${kind} n${nopt}"><h2>${c.title}</h2><div class="observe"><div class="lbl">👀 找 Pattern｜唸唸看，黃色的地方有什麼規律？</div>${c.observe.map(o=>`<div class="s">${bold(o[0])}<i>${esc(o[1] || "")}</i></div>`).join("")}${(c.observeMore || []).map(o=>`<div class="s more">${bold(o[0])}<i>${esc(o[1] || "")}</i></div>`).join("")}</div>`;
+    g += `<div class="discover"><span class="lbl">✏️ 我發現</span>${esc(c.discover).replace(/___/g, "<u></u>")}${c.discoverAns ? `<details class="dans"><summary>對答案</summary>${esc(c.discoverAns)}</details>` : ""}</div>`;
+    g += `<p class="rule"><b class="tag">規則</b>${esc(c.rule)}</p>${evidenceHTML(c.evidence)}${to > 0 ? `<div class="plabel">📝 練習</div>` : ""}`;
+    c.qs.slice(0, to).forEach((q,qi)=>{ g += qHTML(q, ci, qi); });
+    return g + `</section>`;
+  }
+  let h = `<section class="concept ${kind} n${nopt}"><h2>${c.title}</h2><p class="rule">${esc(c.rule)}</p><div class="examples">${c.examples.map(e=>`<div class="ex"><span class="en">${esc(e[0])}</span><span class="zh">${esc(e[1])}</span></div>`).join("")}</div>${evidenceHTML(c.evidence)}`;
+  c.qs.slice(0, to).forEach((q,qi)=>{ h += qHTML(q, ci, qi); });
+  return h + `</section>`;
+}
+function navHTML(pos){
+  if (UNIT.noNav) return ""; // 補給站／樣張：不接主線的上一課、下一課
+  const n = parseInt(UNIT.code.replace(/\D/g, ""), 10), local = location.pathname.endsWith(".html");
+  // navPrefix／navLast／navWord：別的系列（h 幽默句型 1–10、c 主題課）用；navAfter：最後一課接到別的系列（例如 h10 → m11）
+  const P = UNIT.navPrefix || "m", last = UNIT.navLast || SERIES_LAST, word = k => (UNIT.navWord || "第 # 課").replace("#", k);
+  const href = k => { const id = P + String(k).padStart(2, "0"); return local ? id + ".html" : "../" + id + "/"; };
+  const home = local ? "../../9_網站首頁/index.html" : "../";
+  const prev = n > 1 ? `<a href="${href(n - 1)}">← ${word(n - 1)}</a>` : "";
+  const after = UNIT.navAfter ? `<a href="${local ? UNIT.navAfter.local : "../" + UNIT.navAfter.id + "/"}">${UNIT.navAfter.label} →</a>` : "";
+  const next = n < last ? `<a href="${href(n + 1)}">${word(n + 1)} →</a>` : after;
+  return `<nav class="series-nav ${pos}">${prev}<span class="gap"></span><a href="${home}">目錄</a><span class="gap"></span>${next}</nav>`;
+}
+function caseHTML(cu){
+  const li = a => (a||[]).map(x=>`<li>${esc(Array.isArray(x) ? x[0] + "　→ " + x[1] : x)}</li>`).join("");
+  return `<section class="caseupdate"><h2>案件更新｜Case Update</h2><div class="cu-grid">
+    <div><b>✔ 已確認的事實</b><ul>${li(cu.facts)}</ul></div>
+    <div><b>🔎 新線索</b><ul>${li(cu.clues)}</ul></div>
+    <div><b>🤔 假設與評估</b><ul>${li(cu.hypotheses)}</ul></div>
+    <div><b>❓ 還沒解決的問題</b><ul>${li(cu.questions)}</ul></div></div>
+    ${cu.next ? `<p class="next">▶ 下一課：${esc(cu.next)}</p>` : ""}</section>`;
+}
+function render(){
+  const u = UNIT, p = u.page2From ?? 2;
+  const head = `<header><div class="eyebrow">${esc(u.caseLabel)}</div><h1>${esc(u.lessonLabel)}｜${esc(u.title)}</h1><p class="title-zh">${esc(u.subtitle || "")}</p></header>`;
+  const front = !u.opening?.length ? "" : `<section class="story"><div class="story-label">${u.openingLabel || "開場｜Opening Scene"}<button type="button" class="playall">🔊 全部播放</button></div>${storyHTML(u.opening)}<p class="tap-tip">按 🔊 聽英文。</p></section>`;
+  const traps = u.traps?.length ? `<section class="traps"><h2>⚠ 會考陷阱｜最常錯的地方</h2><ul>${u.traps.map(t=>`<li>${t[0] ? `<s>${esc(t[0])}</s> → ` : ""}<span class="ok">${esc(t[1])}</span>　${esc(t[2] || "")}</li>`).join("")}</ul></section>` : "";
+  const vocab = !u.vocab?.length ? "" : `<h2>Vocabulary｜10 個新單字</h2><div class="vocab">${u.vocab.map(v=>`<div class="word"><b>${v[0]}</b>${v[1]} ${v[2]}</div>`).join("")}</div>`;
+  const chunks = u.chunks?.length ? `<h2>Chunks｜片語</h2><div class="chunks">${u.chunks.map(c=>`<div class="chunk"><b>${c[0]}</b> ${c[1]}<i>${esc(c[2])}</i></div>`).join("")}</div>` : "";
+  const answers = `<section id="answers" hidden><h2>答案</h2>${u.concepts.map((c,ci)=>`<b>${u.conceptWord || "調查"} ${ci+1}</b><ol>${c.qs.map(q=>`<li>(${L[q.a]}) ${esc(q.o[q.a])}　— ${esc(q.ok)}</li>`).join("")}</ol>`).join("")}</section>`;
+  const anskey = `<div class="anskey"><b>答案</b>　${u.concepts.some(c=>c.discoverAns) ? u.concepts.map((c,ci)=>c.discoverAns ? `我發現 ${ci+1}：${esc(c.discoverAns)}` : "").filter(Boolean).join("　｜　") + "<br>" : ""}${u.concepts.map((c,ci)=>`${u.conceptWord || "調查"} ${ci+1}：${c.qs.map((q,qi)=>`${qi+1}.${L[q.a]}`).join(" ")}`).join("　｜　")}</div>`;
+  // page2From：數字＝從第幾個觀念起放背面；[觀念, 題號]＝那個觀念從第幾題起放背面；[觀念, "qs"]＝說明和證據在正面、題目全部放背面
+  const [pc, pq] = Array.isArray(p) ? p : [p, 0];
+  let c1 = u.concepts.slice(0, pc).map((c,i)=>conceptHTML(c,i)).join(""), c2 = "";
+  if (pq === "qs") { c1 += conceptHTML(u.concepts[pc], pc, 0, 0); c2 += conceptHTML(u.concepts[pc], pc, 0, undefined, true); }
+  else if (pq > 0) { c1 += conceptHTML(u.concepts[pc], pc, 0, pq); c2 += conceptHTML(u.concepts[pc], pc, pq); }
+  else if (pc < u.concepts.length) c2 += conceptHTML(u.concepts[pc], pc);
+  c2 += u.concepts.slice(pc + 1).map((c,i)=>conceptHTML(c, pc + 1 + i)).join("");
+  document.getElementById("lesson").innerHTML =
+    `${navHTML("top")}<div class="page">${head}${front}${c1}</div>` +
+    `<div class="page">${c2}${u.caseUpdate ? caseHTML(u.caseUpdate) : ""}${traps}${vocab}${chunks}${answers}${anskey}${u.ansNote ? `<p class="ansnote">${esc(u.ansNote)}</p>` : ""}</div>${navHTML("bottom")}`;
+}
+const total = UNIT.concepts.reduce((n,c)=>n+c.qs.length,0);
+let done = new Set(), tries = {};
+const updateProgress = ()=>{ document.getElementById("progress").textContent = `完成 ${done.size} / ${total} 題`; };
+updateProgress();
+document.addEventListener("click", e=>{
+  const say = e.target.closest(".say"), all = e.target.closest(".playall");
+  if(say){ speakRows([say.closest(".row")]); return; }
+  if(all){ speakRows([...all.closest(".story").querySelectorAll(".row")]); return; }
+  const line = e.target.closest(".line");
+  if(line){ line.classList.toggle("show"); line.setAttribute("aria-expanded", line.classList.contains("show")); return; }
+  const btn = e.target.closest(".opt"); if(!btn || btn.disabled) return;
+  const qEl = btn.closest(".q"), ci = +qEl.dataset.c, qi = +qEl.dataset.q, key = ci+"-"+qi;
+  const q = UNIT.concepts[ci].qs[qi], fb = qEl.querySelector(".feedback"), pick = +btn.dataset.o;
+  qEl.querySelectorAll(".opt").forEach(b=>b.classList.remove("wrong"));
+  if(pick === q.a){
+    btn.classList.add("correct"); done.add(key);
+    qEl.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+    fb.textContent = "✓ 對了。" + q.ok; updateProgress();
+  } else {
+    tries[key] = (tries[key]||0) + 1; btn.classList.add("wrong");
+    fb.textContent = tries[key] === 1 ? "再試一次。線索：" + q.h1 : "提示：" + q.h2;
+  }
+});
+// 朗讀（手機、電腦內建語音，不用網路檔案）
+let slow = false;
+function speakRows(rows){
+  if(!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel(); document.querySelectorAll(".playing").forEach(x=>x.classList.remove("playing"));
+  const voice = speechSynthesis.getVoices().find(v=>/^en(-|_)US/i.test(v.lang)) || speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));
+  rows.forEach(row=>{
+    const u = new SpeechSynthesisUtterance((row.querySelector(".en").dataset.say || row.querySelector(".en").textContent).replace(/[“”]/g,'"'));
+    u.lang = "en-US"; u.rate = slow ? 0.7 : 0.95; if(voice) u.voice = voice;
+    u.onstart = ()=>{ document.querySelectorAll(".playing").forEach(x=>x.classList.remove("playing")); row.classList.add("playing"); row.querySelector(".say").classList.add("playing"); };
+    u.onend = ()=>{ row.classList.remove("playing"); row.querySelector(".say").classList.remove("playing"); };
+    speechSynthesis.speak(u);
+  });
+}
+if(!("speechSynthesis" in window)) document.documentElement.classList.add("nospeech");
+document.getElementById("slowBtn").onclick = e=>{ slow = !slow; e.target.textContent = slow ? "🐇 正常速度" : "🐢 慢速朗讀"; };
+document.getElementById("zhBtn").onclick = e=>{ const on = document.body.classList.toggle("allzh"); e.target.textContent = on ? "收起中文" : "全部顯示中文"; };
+document.getElementById("resetBtn").onclick = ()=>{ done.clear(); tries = {}; render(); updateProgress(); document.getElementById("ansBtn").textContent = "查看答案"; };
+document.getElementById("ansBtn").onclick = e=>{ const a = document.getElementById("answers"); a.hidden = !a.hidden; e.target.textContent = a.hidden ? "查看答案" : "收起答案"; if(!a.hidden) a.scrollIntoView({behavior:"smooth"}); };
+document.getElementById("printBtn").onclick = ()=>window.print();
+// 列印時切換成雙面 A4 版面
+// 某一面快超出 A4 時，只收緊那一面的行距（不縮字）
+function fitPages(){
+  document.querySelectorAll(".page").forEach(p=>{
+    p.classList.remove("tight","tight2");
+    const key = p.querySelector(".anskey"), reserve = (key ? key.offsetHeight + 6 : 0) + 6;
+    const bottom = () => Math.max(...[...p.children].filter(k=>!k.classList.contains("anskey") && getComputedStyle(k).display!=="none").map(k=>k.getBoundingClientRect().bottom)) - p.getBoundingClientRect().top;
+    const SAFE = 44; // 列印時字會比螢幕寬一點，多留安全空間
+    if (bottom() > p.clientHeight - reserve - 12 - SAFE) p.classList.add("tight");
+    if (bottom() > p.clientHeight - reserve - SAFE) p.classList.add("tight2");
+    p.dataset.over = Math.max(0, Math.round(bottom() - (p.clientHeight - reserve - SAFE)));
+  });
+}
+const paperOn = ()=>{ document.body.classList.add("paper"); fitPages(); }, paperOff = ()=>document.body.classList.remove("paper");
+addEventListener("beforeprint", paperOn); addEventListener("afterprint", paperOff);
+matchMedia("print").addEventListener("change", m=>m.matches ? paperOn() : paperOff());
+render();
+if(location.hash === "#paper") paperOn();
+</script>
+</body>
+</html>
