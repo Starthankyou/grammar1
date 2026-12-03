@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <style>
 :root{
-  --bg:#f6f4ef; --card:#fff; --ink:#1f2328; --muted:#6b7280; --line:#e5e1d8;
+  --bg:#f6f4ef; --card:#fff; --ink:#1f2328; --muted:#676d7b; --line:#e5e1d8;
   --accent:#2f6f4f; --accent-soft:#e4f0e8; --bad:#b4423a; --bad-soft:#f8e5e3; --mark:#fff1b8;
   --v-bg:#dbeafe; --v-ink:#1e3a8a; --on-accent:#fff;
 }
@@ -51,7 +51,7 @@ details summary{cursor:pointer;font-weight:600}
 .lead{font-size:16px;margin:0 0 14px}
 
 /* 句子群組 */
-.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:10px}
 .cell{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
 .cell h3{margin:0 0 6px;font-size:16px;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
 .cell h3 small{font-weight:500;color:var(--muted);font-size:12px}
